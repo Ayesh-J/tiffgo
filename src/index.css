@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #176B45;
+  --color-secondary: #2E8B57;
+  --color-accent: #F59E0B;
+  --color-cream: #FFF9ED;
+  --color-dark: #202820;
+  --color-muted: #68736A;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #FFF9ED;
+  color: #202820;
+}
