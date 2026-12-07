@@ -624,7 +624,7 @@ export default function Survey() {
     };
 
     try {
-      const response = await fetch("http://localhost:5000/api/surveys", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/surveys`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
