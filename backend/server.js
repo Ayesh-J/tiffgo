@@ -8,15 +8,34 @@ const surveyRoutes = require("./routes/surveyRoutes");
 
 const app = express();
 
-app.use(cors({
-  origin: "http://localhost:5173",
-}));
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      callback(new Error("Not allowed by CORS"));
+    },
+  })
+);
 
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/", (req, res) => {
   res.json({
     message: "TiffGo API is running",
+  });
+});
+
+app.get("/health", (req, res) => {
+  res.json({
+    status: "healthy",
   });
 });
 
@@ -29,10 +48,11 @@ mongoose
   .then(() => {
     console.log("MongoDB connected successfully");
 
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`TiffGo backend running on port ${PORT}`);
     });
   })
   .catch((error) => {
     console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
   });
